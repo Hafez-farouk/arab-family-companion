@@ -389,24 +389,39 @@ function renderAzkarSection() {
 }
 renderAzkarSection();
 
-let artIdx = 0;
+let seenArticles = JSON.parse(localStorage.getItem('rafiq_seen_articles') || '[]');
 const familySection = document.getElementById('family');
+
 function renderFamilyFeed() {
   if (!familySection || typeof FAMILY_DB === 'undefined') return;
   familySection.innerHTML = "";
+
   const totalArts = FAMILY_DB.articles.length;
+  if (seenArticles.length >= totalArts) {
+    seenArticles = [];
+  }
+
+  let available = [];
+  for (let i = 0; i < totalArts; i++) {
+    if (!seenArticles.includes(i)) available.push(i);
+  }
+
+  available.sort(() => Math.random() - 0.5);
+  const selectedIndices = available.slice(0, 3);
+  seenArticles.push(...selectedIndices);
+  localStorage.setItem('rafiq_seen_articles', JSON.stringify(seenArticles));
+
   const headerCard = document.createElement('div');
   headerCard.className = 'card';
   const h2 = document.createElement('h2');
   h2.innerText = "📚 مكتبة ومجتمع الأسرة (" + totalArts + " مقال ودليل)";
   const p = document.createElement('p');
   p.style.cssText = "color:#6c7a89; margin-bottom:10px;";
-  p.innerText = "تعرض الآن المقالات من " + (artIdx + 1) + " إلى " + Math.min(artIdx + 3, totalArts) + " من أصل " + totalArts + " مقال:";
+  p.innerText = "تمت قراءة " + seenArticles.length + " من أصل " + totalArts + " مقال (بدون تكرار):";
   const nextBtn = document.createElement('button');
   nextBtn.className = 'btn btn-accent';
   nextBtn.innerText = '🔄 استكشف مقالات ونصائح جديدة';
   nextBtn.onclick = () => {
-    artIdx = (artIdx + 3) % totalArts;
     renderFamilyFeed();
   };
   headerCard.appendChild(h2);
@@ -414,8 +429,8 @@ function renderFamilyFeed() {
   headerCard.appendChild(nextBtn);
   familySection.appendChild(headerCard);
 
-  for (let i = 0; i < 3; i++) {
-    const art = FAMILY_DB.articles[(artIdx + i) % totalArts];
+  selectedIndices.forEach(idx => {
+    const art = FAMILY_DB.articles[idx];
     const c = document.createElement('div');
     c.className = 'card';
     const h3 = document.createElement('h3');
@@ -425,10 +440,9 @@ function renderFamilyFeed() {
     c.appendChild(h3);
     c.appendChild(pb);
     familySection.appendChild(c);
-  }
+  });
 }
 renderFamilyFeed();
-
 const toolsSection = document.getElementById('tools');
 if (toolsSection && !document.getElementById('goalAmount')) {
   const extraCalcCard = document.createElement('div');
