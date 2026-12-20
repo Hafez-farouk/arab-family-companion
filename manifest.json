@@ -11,7 +11,7 @@
   "dir": "rtl",
   "icons": [
     {
-      "src": "./icon.png",
+      "./icon.png.jpg"
       "sizes": "192x192 512x512",
       "type": "image/png",
       "purpose": "any maskable"
