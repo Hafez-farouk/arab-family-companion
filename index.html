@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رفيق الأسرة العربية | أذكار، عالم الأطفال، تربية وأدوات ذكية</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0d7377" />
+  <style>
+    :root { --primary: #0d7377; --primary-dark: #095255; --secondary: #14919b; --accent: #f39c12; --bg: #f4f7f6; --card: #ffffff; --text: #2c3e50; --muted: #6c7a89; --radius: 16px; --shadow: 0 4px 15px rgba(0,0,0,0.06); }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; padding-bottom: 85px; }
+    header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 22px 16px; text-align: center; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: var(--shadow); }
+    header h1 { font-size: 1.6rem; margin-bottom: 4px; }
+    .date-badge { display: inline-block; background: rgba(255,255,255,0.18); padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; margin-top: 8px; }
+    .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+    nav.main-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 8px 4px; box-shadow: 0 -3px 12px rgba(0,0,0,0.08); z-index: 1000; }
+    @media (min-width: 768px) { body { padding-bottom: 30px; } nav.main-nav { position: sticky; top: 0; bottom: auto; max-width: 900px; margin: 15px auto 0; border-radius: 14px; box-shadow: var(--shadow); } }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 10px; border-radius: 10px; }
+    .nav-btn span.icon { font-size: 1.3rem; }
+    .nav-btn.active { color: var(--primary); background: #e8f6f6; }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+    .card { background: var(--card); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow); border: 1px solid #eef2f3; }
+    .card h2 { color: var(--primary); font-size: 1.25rem; margin-bottom: 12px; }
+    .card h3 { color: var(--primary-dark); font-size: 1.1rem; margin: 12px 0 6px; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; display: inline-block; margin-top: 6px; }
+    .btn-accent { background: var(--accent); }
+    .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+    .daily-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+    @media (min-width: 768px) { .daily-grid { grid-template-columns: 1fr 1fr; } }
+    .daily-box { background: #f9fbfb; border-right: 4px solid var(--primary); padding: 14px; border-radius: 10px; }
+    .riddle-ans { display: none; margin-top: 10px; padding: 8px 12px; background: #fff3cd; border-radius: 8px; font-weight: bold; color: #856404; }
+    .tasbih-box { text-align: center; padding: 20px; background: linear-gradient(135deg, #e8f6f6, #ffffff); border-radius: var(--radius); }
+    .tasbih-count { font-size: 3.2rem; font-weight: bold; color: var(--primary); margin: 10px 0; }
+    .tasbih-circle { width: 110px; height: 110px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 1.2rem; font-weight: bold; border: 6px solid #bce3e3; cursor: pointer; margin: 10px auto; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 15px rgba(13,115,119,0.3); }
+    .zekr-item { padding: 14px; border-bottom: 1px solid #eee; }
+    .kid-option { display: block; width: 100%; text-align: right; background: #f4f7f6; border: 2px solid #dfe6e9; padding: 10px 14px; border-radius: 10px; margin: 8px 0; cursor: pointer; font-size: 1rem; }
+    .task-item { display: flex; align-items: center; justify-content: space-between; padding: 10px; background: #f9fbfb; border-radius: 10px; margin-bottom: 8px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.9rem; }
+    .form-group input { width: 100%; padding: 10px; border: 1px solid #ccd1d1; border-radius: 8px; font-size: 1rem; }
+    .budget-result { margin-top: 14px; padding: 14px; background: #e8f8f5; border-radius: 10px; display: none; }
+    footer { text-align: center; margin-top: 30px; padding: 20px 10px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid #e0e6e6; }
+    .footer-links button { background: none; border: none; color: var(--primary); cursor: pointer; margin: 0 8px; text-decoration: underline; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🏡 رفيق الأسرة العربية</h1>
+  <p>منصة الأسرة المتكاملة: أذكار، عالم الأطفال، تربية، وأدوات ذكية لكل بيت عربي</p>
+  <div class="date-badge" id="todayDate">جاري تحميل تاريخ اليوم...</div>
+</header>
+<nav class="main-nav">
+  <button class="nav-btn active" onclick="switchTab('daily', this)"><span class="icon">✨</span>بطاقة اليوم</button>
+  <button class="nav-btn" onclick="switchTab('kids', this)"><span class="icon">🎈</span>عالم الأطفال</button>
+  <button class="nav-btn" onclick="switchTab('azkar', this)"><span class="icon">📿</span>الأذكار</button>
+  <button class="nav-btn" onclick="switchTab('family', this)"><span class="icon">📚</span>مجتمع الأسرة</button>
+  <button class="nav-btn" onclick="switchTab('tools', this)"><span class="icon">🧮</span>أدوات البيت</button>
+</nav>
+<div class="container">
+  <section id="daily" class="tab-section active">
+    <div class="card">
+      <h2>🌟 بطاقة الأسرة المتجددة (تحديث تلقائي في كل زيارة)</h2>
+      <div class="daily-grid">
+        <div class="daily-box"><h3>🤲 دعاء اليوم</h3><p id="dailyDua"></p></div>
+        <div class="daily-box"><h3>💡 حكمة اليوم</h3><p id="dailyWisdom"></p></div>
+        <div class="daily-box"><h3>🌍 هل تعلم؟</h3><p id="dailyFact"></p></div>
+        <div class="daily-box"><h3>🧩 فزورة الأسرة</h3><p id="dailyRiddle"></p><button class="btn btn-outline" style="padding:5px 12px;" onclick="toggleRiddle()">إظهار الإجابة</button><div class="riddle-ans" id="dailyRiddleAns"></div></div>
+      </div>
+      <button class="btn" style="margin-top:15px;" onclick="refreshDailyCard()">🔄 هاتِ بطاقة جديدة الآن</button>
+    </div>
+  </section>
+
+  <section id="kids" class="tab-section">
+    <div class="card">
+      <h2>🧠 تحدي الأذكياء اللانهائي (أسئلة ذكاء ورياضيات لا تتكرر)</h2>
+      <p id="quizQuestion" style="font-weight:bold; font-size:1.1rem; margin-bottom:10px;"></p>
+      <div id="quizOptions"></div>
+      <p id="quizFeedback" style="margin-top:10px; font-weight:bold;"></p>
+      <button class="btn btn-accent" onclick="generateInfiniteQuiz()">سؤال جديد ومختلف ⬅️</button>
+    </div>
+    <div class="card">
+      <h2>⭐ لوحة مهام البطل الصغير</h2>
+      <div id="kidTasksList"></div>
+      <p style="margin-top:10px; font-weight:bold; color:var(--primary);">مجموع نجومك اليوم: <span id="starsTotal">0</span> ⭐</p>
+    </div>
+    <div class="card">
+      <h2 id="storyTitle">📖 قصة قبل النوم</h2>
+      <p id="storyBody"></p>
+      <button class="btn btn-outline" onclick="nextStory()">قصة أخرى شيقة 📖</button>
+    </div>
+  </section>
+
+  <section id="azkar" class="tab-section">
+    <div class="card tasbih-box">
+      <h2>📿 السبحة الإلكترونية الذكية</h2>
+      <div class="tasbih-count" id="tasbihCounter">0</div>
+      <div class="tasbih-circle" onclick="incrementTasbih()">سبّح</div>
+      <button class="btn btn-outline" style="font-size:0.85rem;" onclick="resetTasbih()">تصفير العدّاد</button>
+    </div>
+    <div class="card">
+      <h2>🌅 مختارات من أذكار الصباح والمساء</h2>
+      <div class="zekr-item"><strong>1. سيد الاستغفار:</strong><p>"اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت."</p></div>
+      <div class="zekr-item"><strong>2. ذكر الحفظ والبركة:</strong><p>"بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم." (ثلاث مرات)</p></div>
+      <div class="zekr-item"><strong>3. دعاء صلاح الأسرة:</strong><p>"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا."</p></div>
+    </div>
+  </section>
+
+  <section id="family" class="tab-section">
+    <div class="card">
+      <h2>👨‍👩‍👧‍👦 قواعد ذهبية لتربية أبناء واثقين بأنفسهم</h2>
+      <p>تبدأ تربية الطفل السوي من منحه مساحة آمنة للتعبير عن مشاعره دون خوف من السخرية أو العقاب القاسي. تخصيص 20 دقيقة يومياً للحوار الهادئ مع الأبناء بعيداً عن الهواتف الذكية يعزز شعورهم بالأمان والانتماء للأسرة.</p>
+    </div>
+    <div class="card">
+      <h2>💰 فن إدارة ميزانية الأسرة بذكاء وبدون حرمان</h2>
+      <p>تعتمد قاعدة (50 / 30 / 20) العالمية على تقسيم الدخل الشهري بمرونة: 50% للضروريات الأساسية (السكن، الطعام، الفواتير، التعليم)، و30% للرغبات والأنشطة العائلية، و20% للادخار والطوارئ مهما كان المبلغ بسيطاً.</p>
+    </div>
+    <div class="card">
+      <h2>🎲 أفكار أنشطة عائلية ممتعة في المنزل</h2>
+      <p>يمكن تحويل عطلة نهاية الأسبوع إلى ذكرى لا تُنسى بأقل التكاليف: خصصوا ليلة للألعاب الذهنية والألغاز، أو مسابقة طبخ بسيطة يشارك فيها الأطفال في تزيين الأطباق، أو جلسة حكي يستعيد فيها الجد والجدة ذكريات الطفولة الجميلة.</p>
+    </div>
+  </section>
+ <section id="tools" class="tab-section">
+    <div class="card">
+      <h2>🧮 حاسبة ميزانية الأسرة الذكية</h2>
+      <div class="form-group"><label>اختر عملة بلدك:</label><input type="text" id="currencySelect" value="جنيه / ريال / درهم" /></div>
+      <div class="form-group"><label>إجمالي الدخل الشهري للأسرة:</label><input type="number" id="incomeInput" placeholder="مثال: 10000" /></div>
+      <div class="form-group"><label>إجمالي المصروفات الشهرية الثابتة:</label><input type="number" id="expenseInput" placeholder="مثال: 7500" /></div>
+      <button class="btn" onclick="calculateBudget()">تحليل الميزانية الآن</button>
+      <div class="budget-result" id="budgetOutput"></div>
+    </div>
+    <div class="card">
+      <h2>🛒 مفكرة مقاضي وطلبات البيت</h2>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <input type="text" id="shoppingInput" placeholder="اكتب طلباً جديداً للبيت..." style="flex:1; padding:10px; border:1px solid #ccc; border-radius:8px;" />
+        <button class="btn" onclick="addShoppingItem()">إضافة</button>
+      </div>
+      <ul id="shoppingList" style="list-style:none;"></ul>
+    </div>
+  </section>
+  <section id="legal" class="tab-section">
+    <div class="card" id="legalContent"></div>
+    <button class="btn btn-outline" onclick="switchTab('daily', document.querySelector('.nav-btn'))">العودة للرئيسية</button>
+  </section>
+  <footer>
+    <p>جميع الحقوق محفوظة © 2026 - تطبيق <strong>رفيق الأسرة العربية</strong></p>
+    <div class="footer-links" style="margin-top:8px;">
+      <button onclick="showLegal('about')">من نحن</button> |
+      <button onclick="showLegal('privacy')">سياسة الخصوصية</button> |
+      <button onclick="showLegal('contact')">اتصل بنا</button>
+    </div>
+  </footer>
+</div>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
