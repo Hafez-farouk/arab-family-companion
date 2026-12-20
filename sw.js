@@ -1,4 +1,4 @@
-const CACHE_NAME = 'family-companion-v2';
+const CACHE_NAME = 'family-companion-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
